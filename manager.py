@@ -32,7 +32,9 @@ class AsyncLLMManager:
             self.provider: ProviderName = client.provider
             self._client = client
         else:
-            self.provider = provider or self.settings.llm_provider
+            raw_provider = provider if provider is not None else self.settings.llm_provider
+            normalized = raw_provider.strip().lower()
+            self.provider = normalized  # type: ignore[assignment]
             self._client = self._build_client(self.provider, model=model)
 
     @property

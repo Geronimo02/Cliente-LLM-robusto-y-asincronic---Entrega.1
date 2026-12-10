@@ -51,3 +51,8 @@ def test_settings_masks_secret_keys() -> None:
     assert "sk-ant-secret-test-key" not in str(settings.anthropic_api_key)
     assert settings.openai_api_key is not None
     assert settings.openai_api_key.get_secret_value() == "sk-secret-test-key"
+
+
+def test_settings_normalizes_provider_case_and_whitespace() -> None:
+    settings = Settings(llm_provider="  OpenAI  ")  # type: ignore[arg-type]
+    assert settings.llm_provider == "openai"

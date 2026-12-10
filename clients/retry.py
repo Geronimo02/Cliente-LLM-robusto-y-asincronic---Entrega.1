@@ -21,6 +21,7 @@ RETRYABLE_EXCEPTIONS = (
     anthropic.APIConnectionError,
     anthropic.InternalServerError,
     TimeoutError,
+    ConnectionError,
 )
 
 
@@ -47,7 +48,7 @@ def classify_error(exc: Exception, attempts: int) -> ErrorInfo:
             retryable=True,
             attempts=attempts,
         )
-    if isinstance(exc, (openai.APIConnectionError, anthropic.APIConnectionError)):
+    if isinstance(exc, (openai.APIConnectionError, anthropic.APIConnectionError, ConnectionError)):
         return ErrorInfo(
             code="connection_error",
             message="Error de conexión de red con la API del proveedor.",

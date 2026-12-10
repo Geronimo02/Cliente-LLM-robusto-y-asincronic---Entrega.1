@@ -106,6 +106,13 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    @field_validator("llm_provider", mode="before")
+    @classmethod
+    def normalize_provider(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.strip().lower()
+        return value
+
     def build_default_config(self) -> ModelConfig:
         return ModelConfig(
             temperature=self.default_temperature,
